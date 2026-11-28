@@ -1,0 +1,221 @@
+{
+  "title": "共用邮箱域的承办方 SAML 联邦接入",
+  "clock": {
+    "unit": "演练分钟",
+    "origin": "比赛日约定零时",
+    "interval": "左闭右开"
+  },
+  "entryTables": [
+    "entities",
+    "metadatas",
+    "memberships"
+  ],
+  "outlet": null,
+  "tables": {
+    "entities": [
+      {
+        "id": "club-x",
+        "name": "东河协会"
+      },
+      {
+        "id": "club-y",
+        "name": "西岭协会"
+      },
+      {
+        "id": "club-z",
+        "name": "北坞跑团"
+      }
+    ],
+    "sites": [
+      {
+        "id": "registration",
+        "entityId": "urn:race:registration",
+        "acs": "http://localhost:4311/saml/acs"
+      },
+      {
+        "id": "noticeboard",
+        "entityId": "urn:race:noticeboard",
+        "acs": "http://localhost:4312/saml/acs"
+      }
+    ],
+    "discoveryDomains": [
+      {
+        "id": "community.invalid",
+        "manager": "community-host",
+        "start": 0,
+        "end": 180
+      },
+      {
+        "id": "ridge.invalid",
+        "manager": "west-org",
+        "start": 0,
+        "end": 180
+      }
+    ],
+    "entityPermissions": [
+      {
+        "id": "ep1",
+        "entity": "club-x",
+        "organization": "east-org",
+        "start": 0,
+        "end": 130
+      },
+      {
+        "id": "ep2",
+        "entity": "club-y",
+        "organization": "west-org",
+        "start": 0,
+        "end": 150
+      },
+      {
+        "id": "ep3",
+        "entity": "club-z",
+        "organization": "north-org",
+        "start": 20,
+        "end": 170
+      }
+    ],
+    "delegations": [
+      {
+        "id": "d1",
+        "domain": "community.invalid",
+        "manager": "community-host",
+        "entity": "club-x",
+        "start": 0,
+        "end": 150
+      },
+      {
+        "id": "d2",
+        "domain": "community.invalid",
+        "manager": "community-host",
+        "entity": "club-y",
+        "start": 0,
+        "end": 150
+      },
+      {
+        "id": "d3",
+        "domain": "ridge.invalid",
+        "manager": "west-org",
+        "entity": "club-y",
+        "start": 0,
+        "end": 160
+      }
+    ],
+    "entryHints": [
+      {
+        "id": "entry-east",
+        "entity": "club-x",
+        "event": "regatta7",
+        "label": "东河划船赛"
+      },
+      {
+        "id": "entry-west",
+        "entity": "club-y",
+        "event": "trail8",
+        "label": "西岭山径赛"
+      }
+    ],
+    "metadatas": [
+      {
+        "id": "s-x",
+        "entity": "club-x",
+        "entityId": "urn:idp:east",
+        "connectionState": "approved",
+        "certificateRef": "east"
+      },
+      {
+        "id": "s-y",
+        "entity": "club-y",
+        "entityId": "urn:idp:west",
+        "connectionState": "approved",
+        "certificateRef": "west"
+      },
+      {
+        "id": "s-y2",
+        "entity": "club-y",
+        "entityId": "urn:idp:west-v2",
+        "connectionState": "candidate",
+        "certificateRef": "west-v2"
+      }
+    ],
+    "memberships": [
+      {
+        "id": "m1",
+        "entity": "club-x",
+        "subject": "01",
+        "connection": "s-x",
+        "event": "regatta7",
+        "actions": [
+          "public-view",
+          "register"
+        ]
+      },
+      {
+        "id": "m2",
+        "entity": "club-y",
+        "subject": "01",
+        "connection": "s-y",
+        "event": "trail8",
+        "actions": [
+          "public-view"
+        ]
+      },
+      {
+        "id": "m3",
+        "entity": "club-y",
+        "subject": "09",
+        "connection": "s-y",
+        "event": "trail8",
+        "actions": [
+          "register"
+        ]
+      }
+    ],
+    "domainChanges": [
+      {
+        "id": "stop-a",
+        "delegation": "d1",
+        "received": 38,
+        "state": "disabled"
+      }
+    ],
+    "trustChanges": [
+      {
+        "id": "stop-b",
+        "connection": "s-y",
+        "received": 55,
+        "state": "withdrawn"
+      }
+    ],
+    "domainProofs": [
+      {
+        "id": "p-team",
+        "domain": "community.invalid",
+        "manager": "community-host",
+        "challenge": "domain-check-35",
+        "verifiedAt": 17,
+        "endsAt": 145
+      },
+      {
+        "id": "p-west",
+        "domain": "ridge.invalid",
+        "manager": "west-org",
+        "challenge": "domain-check-51",
+        "verifiedAt": 24,
+        "endsAt": 130
+      }
+    ],
+    "connectionReviews": [
+      {
+        "id": "cr1",
+        "connection": "s-y2",
+        "entity": "club-y",
+        "reviewer": "federation-registrar-5",
+        "requestId": "_review-Y2",
+        "certificateRef": "west-v2",
+        "openedAt": 41,
+        "end": 65
+      }
+    ]
+  }
+}
